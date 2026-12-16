@@ -8,11 +8,12 @@
 <script defer src="script.js"></script>
 </head>
 <body>
+<a class="skip" href="#home">Skip to main content</a>
 <header>
-<a class="brand" href="#home"><img src="crumb-and-co.png" alt="Crumb &amp; Co." width="204" height="44"></a>
+<a class="brand" href="#home"><img src="crumb-and-co.png" alt="Crumb &amp; Co. home" width="204" height="44"></a>
 <nav><a href="#about">About</a><a href="#bakes">This week’s bakes</a><a href="#visit">Visit us</a></nav>
 </header>
-<main id="home">
+<main id="home" tabindex="-1">
 <section class="hero">
 <div>
 <small>Neighborhood bakery</small>
@@ -21,7 +22,7 @@
 <p>Tue–Sun, 7am–3pm <span>•</span> 14 Elm Street</p>
 <a class="button" href="#visit">Visit us　↓</a>
 </div>
-<svg viewBox="0 0 500 370" aria-hidden="true">
+<svg viewBox="0 0 500 370" role="img" aria-label="Crumb &amp; Co. storefront with a striped awning and bread in the window">
 <defs>
 <pattern id="stripe" width="36" height="80" patternUnits="userSpaceOnUse"><path fill="currentColor" stroke="none" d="M0 0h18v80H0z"/></pattern>
 <g id="flap"><path d="M0 0v9a9 9 0 0 0 18 0V0" fill="currentColor"/><path d="M18 0v9a9 9 0 0 0 18 0V0"/></g>
@@ -46,15 +47,15 @@
 <use href="#loaf" transform="translate(226 283) scale(.53)"/>
 </svg>
 </section>
-<section id="about"><h2>About us</h2><p>We’re a neighborhood bakery on Elm Street. Our mornings start with bread in the oven and cardamom on the counter. Come by for a loaf to share or a little something for the walk home.</p></section>
-<section id="bakes">
+<section id="about" tabindex="-1"><h2>About us</h2><p>We’re a neighborhood bakery on Elm Street. Our mornings start with bread in the oven and cardamom on the counter. Come by for a loaf to share or a little something for the walk home.</p></section>
+<section id="bakes" tabindex="-1">
 <h2>This week’s bakes</h2>
 <div class="grid">
-<article><svg viewBox="0 0 150 100" aria-hidden="true"><path d="M22 60Q10 28 52 27Q65 5 91 23Q118 19 121 42Q146 66 114 76Q97 93 69 82Q31 92 22 60ZM22 60Q26 30 84 42Q110 56 114 76M52 27Q99 23 121 65M29 71Q41 41 72 52Q99 60 103 82M47 80Q43 64 66 51M69 82Q62 69 81 56M90 83Q78 74 92 65M91 23L81 32M109 28l-11 11"/></svg><h3>Cardamom buns</h3>Soft twists with a warm, fragrant center.</article>
-<article><svg viewBox="0 0 150 100" aria-hidden="true"><use href="#loaf" transform="translate(20 73) scale(2.2 2)"/><path d="M19 64q50 7 110-1M34 54l4 2m9-10 2 2m16 4 4 2m34-13 4 4"/></svg><h3>Sourdough loaf</h3>A crisp crust and a gently tangy crumb.</article>
-<article><svg viewBox="0 0 150 100" aria-hidden="true"><ellipse cx="75" cy="46" rx="57" ry="21"/><ellipse cx="75" cy="46" rx="48" ry="15"/><path d="M18 46l6 21q48 34 102 0l6-21M30 60l4 13m8-10 3 14m10-11 2 14m11-12v14m14-14v14m13-16-2 14m16-17-3 14m15-18-4 14M52 44l24-29 23 29Q74 57 52 44ZM76 15l-7 33m7-33 10 33"/></svg><h3>Lemon tart</h3>Bright lemon filling in a buttery shell.</article>
+<article><svg viewBox="0 0 150 100" role="img" aria-label="Cardamom bun twisted into a braided knot"><path d="M22 60Q10 28 52 27Q65 5 91 23Q118 19 121 42Q146 66 114 76Q97 93 69 82Q31 92 22 60ZM22 60Q26 30 84 42Q110 56 114 76M52 27Q99 23 121 65M29 71Q41 41 72 52Q99 60 103 82M47 80Q43 64 66 51M69 82Q62 69 81 56M90 83Q78 74 92 65M91 23L81 32M109 28l-11 11"/></svg><h3>Cardamom buns</h3>Soft twists with a warm, fragrant center.</article>
+<article><svg viewBox="0 0 150 100" role="img" aria-label="Round sourdough loaf with three diagonal scores"><use href="#loaf" transform="translate(20 73) scale(2.2 2)"/><path d="M19 64q50 7 110-1M34 54l4 2m9-10 2 2m16 4 4 2m34-13 4 4"/></svg><h3>Sourdough loaf</h3>A crisp crust and a gently tangy crumb.</article>
+<article><svg viewBox="0 0 150 100" role="img" aria-label="Fluted lemon tart topped with a lemon wedge"><ellipse cx="75" cy="46" rx="57" ry="21"/><ellipse cx="75" cy="46" rx="48" ry="15"/><path d="M18 46l6 21q48 34 102 0l6-21M30 60l4 13m8-10 3 14m10-11 2 14m11-12v14m14-14v14m13-16-2 14m16-17-3 14m15-18-4 14M52 44l24-29 23 29Q74 57 52 44ZM76 15l-7 33m7-33 10 33"/></svg><h3>Lemon tart</h3>Bright lemon filling in a buttery shell.</article>
 </div></section>
-<footer id="visit" class="grid">
+<footer id="visit" tabindex="-1" class="grid">
 <section><h2>Opening hours</h2>Tuesday to Sunday, 7am to 3pm<br>Closed Monday</section>
 <section><h2>Location</h2>14 Elm Street</section>
 <section><h2>Contact</h2><a href="mailto:hello@crumbandco.example">hello@crumbandco.example</a></section>
