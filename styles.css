@@ -9,9 +9,12 @@ a:focus-visible,[tabindex="-1"]:focus-visible { outline:3px solid var(--ink); ou
 .skip:not(:focus) { transform:translateY(-200%) }
 header a { color:inherit; text-decoration:none; padding:10px 0 }
 header a:hover,header a:focus-visible { color:var(--rust); text-decoration:underline }
-.brand { font:bold 26px Georgia,serif; gap:9px }
+.brand { gap:.28em; font:bold min(32px,10vw)/1.15 Georgia,serif; text-align:center }
+.brand span,h1 span { display:block; margin:0 }
 svg { color:var(--rust); fill:var(--paper); stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round }
-.brand img { max-width:100%; object-fit:cover; mix-blend-mode:darken }
+.brand svg { display:block; height:auto; overflow:hidden; mix-blend-mode:darken }
+.brand .pastry { width:1.94em; overflow:visible }
+.wordmark svg { width:5.75em; margin-top:.06em }
 .hero { padding:5vw 0; gap:2% }
 .hero svg { width:45% }
 small { text-transform:uppercase; letter-spacing:.19em; color:var(--rust); font:bold 13px Arial,sans-serif }
