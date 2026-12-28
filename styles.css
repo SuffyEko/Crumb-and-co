@@ -189,3 +189,10 @@ body:has(#basket[open]) { overflow:hidden }
  .brand { font-size:26px }
  nav { gap:1.5vw }
 }
+
+#order { box-sizing:border-box; text-align:center; background:#176342 }
+#order:hover, #order:focus-visible { background:#10472f }
+#order-help { font-size:14px; line-height:1.45; margin:10px 0; text-align:center }
+#basket #checkout:not([hidden]) + button {
+ margin-top:0; color:var(--rust); background:transparent; text-decoration:underline;
+}

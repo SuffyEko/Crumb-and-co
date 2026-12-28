@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ó ń gbóná Crumb &amp; Co. • Neighborhood Bakery</title>
-<link rel="stylesheet" href="styles.css?v=basket2">
-<script defer src="script.js?v=basket2"></script>
+<link rel="stylesheet" href="styles.css?v=orders1">
+<script defer src="script.js?v=orders2"></script>
 </head>
 <body>
 <a class="skip" href="#home">Skip to main content</a>
@@ -40,7 +40,7 @@
 <h1><span lang="yo">Ó ń gbóná</span> Crumb &amp; Co.</h1>
 <p class="tag">Baked this morning, two doors down</p>
 <div class="hero-actions">
-  <a class="button" href="#bakes">Shop this week’s bakes</a>
+  <a class="button" href="#bakes">Order now</a>
   <a class="visit-link" href="#visit">Visit us <span aria-hidden="true">↓</span></a>
 </div>
 <p class="hero-details">Tue–Sun, 7am–3pm <span aria-hidden="true">•</span> 3 Abolade Street</p>
@@ -132,6 +132,10 @@
     <p id="empty">Your basket is empty.</p>
     <div id="items"></div>
     <p class="basket-line total" aria-live="polite">Total <strong id="total"></strong></p>
+    <div id="checkout" hidden>
+      <a class="button" id="order" target="_blank" rel="noopener noreferrer" aria-describedby="order-help">Order via WhatsApp</a>
+      <p id="order-help">Review and send your message in WhatsApp. We’ll confirm availability and payment there.</p>
+    </div>
     <button class="button" value="shop">Continue shopping</button>
   </form>
 </dialog>

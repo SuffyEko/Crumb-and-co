@@ -99,7 +99,7 @@ const items = Array.from(products, product => {
   const add = product.querySelector('.add');
   const maxQuantity = Math.floor(Number.MAX_SAFE_INTEGER / price / products.length);
   const valid = Number.isSafeInteger(quantity) && quantity > 0 && quantity <= maxQuantity;
-  const item = { id, price, row, add, quantity: valid ? quantity : 0 };
+  const item = { id, name, price, row, add, quantity: valid ? quantity : 0 };
   row.querySelector('strong').textContent = name;
   document.querySelector('#items').append(row);
 
@@ -126,6 +126,30 @@ const items = Array.from(products, product => {
   return item;
 });
 
+// International WhatsApp number, digits only.
+const bakeryNumber = '2348184179505';
+const checkout = document.querySelector('#checkout');
+const order = document.querySelector('#order');
+
+function updateOrder(total) {
+  checkout.hidden = !total || !bakeryNumber;
+  if (checkout.hidden) {
+    order.removeAttribute('href');
+    return;
+  }
+  const lines = items.filter(item => item.quantity > 0)
+    .map(({ name, quantity, price }) => `${quantity} × ${name} — ${naira(quantity * price)}`);
+  const message = [
+    'Hello Ó ń gbóná Crumb & Co.! I’d like to order:',
+    '',
+    ...lines,
+    '',
+    `Total: ${naira(total)}`,
+    'Could you confirm availability and payment details?'
+  ].join('\n');
+  order.href = `https://wa.me/${bakeryNumber}?text=${encodeURIComponent(message)}`;
+}
+
 function renderBasket() {
   let count = 0;
   let total = 0;
@@ -137,6 +161,7 @@ function renderBasket() {
     row.querySelector('b').textContent = naira(quantity * price);
     add.textContent = quantity ? 'Add to basket (' + quantity + ')' : 'Add to basket';
   }
+  updateOrder(total);
   document.querySelector('#empty').hidden = count > 0;
   document.querySelector('#total').textContent = naira(total);
   document.querySelector('#count').textContent = count;
