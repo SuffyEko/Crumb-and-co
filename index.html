@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ó ń gbóná Crumb &amp; Co. • Neighborhood Bakery</title>
-<link rel="stylesheet" href="styles.css?v=orders1">
-<script defer src="script.js?v=orders2"></script>
+<link rel="stylesheet" href="styles.css?v=visit1">
+<script defer src="script.js?v=visit1"></script>
 </head>
 <body>
 <a class="skip" href="#home">Skip to main content</a>
@@ -43,7 +43,8 @@
   <a class="button" href="#bakes">Order now</a>
   <a class="visit-link" href="#visit">Visit us <span aria-hidden="true">↓</span></a>
 </div>
-<p class="hero-details">Tue–Sun, 7am–3pm <span aria-hidden="true">•</span> 3 Abolade Street</p>
+<p class="hero-details">Tue–Sun, 7am–3pm<br>1 Onikoyi Street via Adetola Street, Aguda, Surulere, Lagos</p>
+<div class="shop-status" role="status" hidden></div>
 </div>
 <svg viewBox="0 0 500 370" role="img" aria-label="Ó ń gbóná Crumb &amp; Co. storefront with a striped awning and bread in the window">
 <defs>
@@ -70,7 +71,7 @@
   <rect x="330" y="195" width="54" height="49" fill="transparent" stroke="none"/>
   <g class="sign-panel">
     <path d="M334 220l23-23 23 23M332 219h50v23h-50z"/>
-    <text x="357" y="235" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">OPEN</text>
+    <text id="door-status" x="357" y="235" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">HELLO</text>
   </g>
 </g>
 <circle cx="383" cy="261" r="5" fill="currentColor"/>
@@ -81,7 +82,7 @@
 <use href="#loaf" transform="translate(226 283) scale(.53)"/>
 </svg>
 </section>
-<section id="about" tabindex="-1"><h2>About us</h2><p>We’re a neighborhood bakery at 3 Abolade Street. Our mornings start with bread in the oven and cardamom on the counter. Come by for a loaf to share or a little something for the walk home.</p></section>
+<section id="about" tabindex="-1"><h2>About us</h2><p>We’re a neighborhood bakery at 1 Onikoyi Street via Adetola Street, Aguda, Surulere, Lagos. Our mornings start with bread in the oven and cardamom on the counter. Come by for a loaf to share or a little something for the walk home.</p></section>
 <section id="bakes" tabindex="-1">
 <h2>This week’s bakes</h2>
 <div class="filters" role="group" aria-label="Filter bakes by category" hidden>
@@ -118,8 +119,10 @@
 <button id="view-basket" class="button" type="button" hidden aria-haspopup="dialog" aria-controls="basket">View basket</button>
 </section>
 <footer id="visit" tabindex="-1" class="grid">
-<section><h2>Opening hours</h2>Tuesday to Sunday, 7am to 3pm<br>Closed Monday</section>
-<section><h2>Location</h2>3 Abolade Street</section>
+<section><h2>Opening hours</h2>Tuesday to Sunday, 7am to 3pm<br>Closed Monday<div class="shop-status" hidden></div></section>
+<section><h2>Location</h2>1 Onikoyi Street via Adetola Street, Aguda, Surulere, Lagos<br>
+<a class="directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=1%20Onikoyi%20Street%20via%20Adetola%20Street%2C%20Aguda%2C%20Surulere%2C%20Lagos%2C%20Nigeria" target="_blank" rel="noopener noreferrer">Get directions <span aria-hidden="true">↗</span></a>
+</section>
 <section><h2>Contact</h2><a href="mailto:ademolabel122@gmail.com">ademolabel122@gmail.com</a></section>
 </footer>
 </main>

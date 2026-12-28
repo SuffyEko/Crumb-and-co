@@ -196,3 +196,17 @@ body:has(#basket[open]) { overflow:hidden }
 #basket #checkout:not([hidden]) + button {
  margin-top:0; color:var(--rust); background:transparent; text-decoration:underline;
 }
+
+.shop-status:not([hidden]) {
+ display:flex; align-items:center; gap:8px;
+ margin-top:10px; font-size:14px; font-weight:bold;
+}
+.shop-status::before {
+ content:""; width:9px; height:9px; border-radius:50%; background:var(--rust);
+}
+.shop-status[data-state="open"]::before { background:#176342 }
+.shop-status[data-state="soon"]::before { background:#b7650a }
+@media(max-width:800px){
+ .hero .shop-status { justify-content:center }
+}
+.directions { display:inline-flex; align-items:center; min-height:44px; font-weight:bold }

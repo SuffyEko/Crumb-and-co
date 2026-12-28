@@ -186,3 +186,40 @@ basket.addEventListener('close', () => {
   }
 });
 renderBasket();
+
+const shopClock = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Africa/Lagos', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+});
+
+function openingStatus(date) {
+  const { weekday, hour, minute } = Object.fromEntries(
+    shopClock.formatToParts(date).map(part => [part.type, part.value])
+  );
+  const minutes = Number(hour) * 60 + Number(minute);
+  if (weekday !== 'Mon' && minutes >= 420 && minutes < 900) {
+    return minutes >= 870
+      ? ['soon', 'Closing soon · Closes at 3pm']
+      : ['open', 'Open now · Closes at 3pm'];
+  }
+  if (weekday !== 'Mon' && minutes < 420) return ['closed', 'Closed · Opens today at 7am'];
+  if (weekday === 'Sun') return ['closed', 'Closed · Opens Tuesday at 7am'];
+  return ['closed', 'Closed · Opens tomorrow at 7am'];
+}
+
+function updateOpeningStatus() {
+  const [state, message] = openingStatus(new Date());
+  for (const badge of document.querySelectorAll('.shop-status')) {
+    if (badge.textContent === message) continue;
+    badge.dataset.state = state;
+    badge.textContent = message;
+    badge.hidden = false;
+  }
+  const sign = document.querySelector('#door-status');
+  const closed = state === 'closed';
+  sign.textContent = closed ? 'CLOSED' : 'OPEN';
+  sign.setAttribute('font-size', closed ? '10' : '13');
+}
+
+updateOpeningStatus();
+setInterval(updateOpeningStatus, 15000);
+document.addEventListener('visibilitychange', updateOpeningStatus);
