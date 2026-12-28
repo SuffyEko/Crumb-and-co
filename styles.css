@@ -34,9 +34,10 @@ article svg { width:150px; display:block; margin:auto }
 h3,footer h2 { font-size:28px; margin:12px 0 }
 footer { overflow-wrap:anywhere }
 @media(max-width:800px){
- header,.hero,#about { flex-direction:column }
- header { padding:10px 0 }
- nav { gap:5vw; font-size:14px }
+ .hero,#about { flex-direction:column }
+ header { padding:8px 0; flex-wrap:wrap }
+ .brand { font-size:min(25px,7vw) }
+ nav { width:100%; justify-content:space-between; gap:4px; font-size:14px; flex-wrap:wrap }
  .hero { text-align:center; padding:40px 0 24px; font-size:15px }
  h1 { font-size:14vw }
  .tag { max-width:310px; margin:0 auto 22px; font-size:26px }
@@ -49,3 +50,29 @@ footer { overflow-wrap:anywhere }
  #bakes h2 { margin-bottom:24px }
 }
 @media(prefers-reduced-motion:no-preference){ html { scroll-behavior:smooth } }
+
+html { scroll-padding-top:var(--header-height, 120px) }
+.skip { z-index:3 }
+header { position:sticky; top:0; z-index:2; background:var(--paper) }
+nav a { display:flex; align-items:center; min-height:44px; padding:0 4px }
+nav a[aria-current] { color:var(--rust); text-decoration:underline; text-decoration-thickness:2px }
+@media(max-width:800px){
+ .menu { width:44px; height:44px; padding:10px; background:none; color:var(--ink); border:var(--rule); border-radius:50%; cursor:pointer }
+ .menu i,.menu i::before,.menu i::after { display:block; height:2px; background:currentColor }
+ .menu i::before,.menu i::after { content:""; transform:translateY(-6px) }
+ .menu i::after { transform:translateY(4px) }
+ .menu[aria-expanded=true] i { background:none }
+ .menu[aria-expanded=true] i::before { transform:rotate(45deg) }
+ .menu[aria-expanded=true] i::after { transform:translateY(-2px) rotate(-45deg) }
+ .menu:not([hidden]) + nav {
+   position:absolute; top:100%; left:0; background:var(--paper);
+   flex-direction:column; align-items:stretch; max-height:calc(100dvh - var(--header-height,120px));
+   overflow:auto; border-block:var(--rule); box-shadow:0 12px 14px #3e272314;
+   visibility:hidden; opacity:0; transform:translateY(-6px)
+ }
+ .menu[aria-expanded=true] + nav { visibility:visible; opacity:1; transform:none }
+ nav a { padding:4px 12px; font-size:16px }
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+ .menu + nav { transition:opacity .18s, transform .18s, visibility .18s }
+}
