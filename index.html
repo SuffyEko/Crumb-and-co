@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ó ń gbóná Crumb &amp; Co. • Neighborhood Bakery</title>
-<link rel="stylesheet" href="styles.css">
-<script defer src="script.js"></script>
+<link rel="stylesheet" href="styles.css?v=bakes1">
+<script defer src="script.js?v=bakes1"></script>
 </head>
 <body>
 <a class="skip" href="#home">Skip to main content</a>
@@ -33,8 +33,11 @@
 <small>Neighborhood bakery</small>
 <h1><span lang="yo">Ó ń gbóná</span> Crumb &amp; Co.</h1>
 <p class="tag">Baked this morning, two doors down</p>
-<p>Tue–Sun, 7am–3pm <span>•</span> 3 Abolade Street</p>
-<a class="button" href="#visit">Visit us　↓</a>
+<div class="hero-actions">
+  <a class="button" href="#bakes">Explore this week’s bakes</a>
+  <a class="visit-link" href="#visit">Visit us <span aria-hidden="true">↓</span></a>
+</div>
+<p class="hero-details">Tue–Sun, 7am–3pm <span aria-hidden="true">•</span> 3 Abolade Street</p>
 </div>
 <svg viewBox="0 0 500 370" role="img" aria-label="Ó ń gbóná Crumb &amp; Co. storefront with a striped awning and bread in the window">
 <defs>
@@ -50,9 +53,20 @@
 <path d="M14 332h471M56 339h72m205 2h104M90 349h9m49-8h120M69 326V49h362v277zM60 39h380v11H60zM54 29h392v10H54zM78 57h344v49H78z"/>
 <text x="250" y="91" text-anchor="middle" stroke="none" fill="currentColor" font-family="Georgia,serif" font-weight="bold" font-size="24" letter-spacing="1">Ó Ń GBÓNÁ CRUMB &amp; CO.</text>
 <path d="M87 153h204v151H87zM94 158h190v113H94zM94 279h190v18H94zM302 151h110v176H302zM311 160h92v165h-92zM320 170h74v103h-74zM320 282h74v34h-74zM159 164v107m60-107v107M128 184l-20 25m31-22-30 38m154-39-25 31m27-19-12 15M343 176l-14 18"/>
+<g class="steam" fill="none" stroke-width="2" transform="translate(63 0)" aria-hidden="true">
+  <path d="M117 229c9-9-8-12 1-22"/>
+  <path d="M127 225c9-11-9-16 1-28"/>
+  <path d="M137 229c9-9-8-12 1-22"/>
+</g>
 <use href="#loaf" x="101" y="265"/><use href="#loaf" x="165" y="265"/>
-<path d="M233 239l-7-40q3-19 11-2l5 37 6-46q7-14 11 1l-6 44 15-32q12-11 10 4l-18 40M230 235h44l-6 30h-32zM94 265h190v6H94zM334 220l23-23 23 23M332 219h50v23h-50z"/>
-<text x="357" y="235" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">OPEN</text>
+<path d="M233 239l-7-40q3-19 11-2l5 37 6-46q7-14 11 1l-6 44 15-32q12-11 10 4l-18 40M230 235h44l-6 30h-32zM94 265h190v6H94z"/>
+<g class="open-sign">
+  <rect x="330" y="195" width="54" height="49" fill="transparent" stroke="none"/>
+  <g class="sign-panel">
+    <path d="M334 220l23-23 23 23M332 219h50v23h-50z"/>
+    <text x="357" y="235" text-anchor="middle" font-size="13" fill="currentColor" stroke="none">OPEN</text>
+  </g>
+</g>
 <circle cx="383" cy="261" r="5" fill="currentColor"/>
 <path d="M70 111h360l18 36H52Z" fill="url(#stripe)"/>
 <g transform="translate(52 147)"><use href="#flap"/><use href="#flap" x="36"/><use href="#flap" x="72"/><use href="#flap" x="108"/><use href="#flap" x="144"/><use href="#flap" x="180"/><use href="#flap" x="216"/><use href="#flap" x="252"/><use href="#flap" x="288"/><use href="#flap" x="324"/><use href="#flap" x="360"/></g>
@@ -64,10 +78,33 @@
 <section id="about" tabindex="-1"><h2>About us</h2><p>We’re a neighborhood bakery at 3 Abolade Street. Our mornings start with bread in the oven and cardamom on the counter. Come by for a loaf to share or a little something for the walk home.</p></section>
 <section id="bakes" tabindex="-1">
 <h2>This week’s bakes</h2>
-<div class="grid">
-<article><svg viewBox="0 0 150 100" role="img" aria-label="Cardamom bun twisted into a braided knot"><path d="M22 60Q10 28 52 27Q65 5 91 23Q118 19 121 42Q146 66 114 76Q97 93 69 82Q31 92 22 60ZM22 60Q26 30 84 42Q110 56 114 76M52 27Q99 23 121 65M29 71Q41 41 72 52Q99 60 103 82M47 80Q43 64 66 51M69 82Q62 69 81 56M90 83Q78 74 92 65M91 23L81 32M109 28l-11 11"/></svg><h3>Cardamom buns</h3>Soft twists with a warm, fragrant center.</article>
-<article><svg viewBox="0 0 150 100" role="img" aria-label="Round sourdough loaf with three diagonal scores"><use href="#loaf" transform="translate(20 73) scale(2.2 2)"/><path d="M19 64q50 7 110-1M34 54l4 2m9-10 2 2m16 4 4 2m34-13 4 4"/></svg><h3>Sourdough loaf</h3>A crisp crust and a gently tangy crumb.</article>
-<article><svg viewBox="0 0 150 100" role="img" aria-label="Fluted lemon tart topped with a lemon wedge"><ellipse cx="75" cy="46" rx="57" ry="21"/><ellipse cx="75" cy="46" rx="48" ry="15"/><path d="M18 46l6 21q48 34 102 0l6-21M30 60l4 13m8-10 3 14m10-11 2 14m11-12v14m14-14v14m13-16-2 14m16-17-3 14m15-18-4 14M52 44l24-29 23 29Q74 57 52 44ZM76 15l-7 33m7-33 10 33"/></svg><h3>Lemon tart</h3>Bright lemon filling in a buttery shell.</article>
+<div class="filters" role="group" aria-label="Filter bakes by category" hidden>
+  <button type="button" data-filter="all" aria-pressed="true">All bakes</button>
+  <button type="button" data-filter="bread" aria-pressed="false">Bread</button>
+  <button type="button" data-filter="pastry" aria-pressed="false">Pastries</button>
+</div>
+<div class="grid" aria-live="polite" aria-atomic="true">
+<article data-category="pastry">
+  <svg viewBox="0 0 150 100" role="img" aria-label="Cardamom bun twisted into a braided knot"><path d="M22 60Q10 28 52 27Q65 5 91 23Q118 19 121 42Q146 66 114 76Q97 93 69 82Q31 92 22 60ZM22 60Q26 30 84 42Q110 56 114 76M52 27Q99 23 121 65M29 71Q41 41 72 52Q99 60 103 82M47 80Q43 64 66 51M69 82Q62 69 81 56M90 83Q78 74 92 65M91 23L81 32M109 28l-11 11"/></svg>
+  <h3>Cardamom bun</h3>
+  <p>A soft twist with a warm, fragrant center.</p>
+  <data class="price" value="700">₦700</data>
+</article>
+<article data-category="bread">
+  <svg viewBox="0 0 150 100" role="img" aria-label="Round sourdough loaf with three diagonal scores"><use href="#loaf" transform="translate(20 73) scale(2.2 2)"/><path d="M19 64q50 7 110-1M34 54l4 2m9-10 2 2m16 4 4 2m34-13 4 4"/></svg>
+  <h3>Sourdough loaf</h3>
+  <p>A crisp crust and a gently tangy crumb.</p>
+  <data class="price" value="1200">₦1,200</data>
+</article>
+<article data-category="bread">
+  <svg viewBox="0 0 150 100" role="img" aria-label="Oblong sardine bread with a braided top">
+    <path d="M15 53C12 32 32 22 51 22L107 22Q139 24 135 54L129 70Q126 79 109 79H38Q19 79 15 53Z"/>
+    <path fill="none" d="M15 52Q23 63 41 63H112Q130 62 135 52M27 60Q30 39 58 23M48 63Q50 42 80 22M70 63Q73 41 102 22M92 63Q96 42 121 25M114 62Q117 47 133 37M31 31L40 40M48 23L57 30M69 22L78 30M91 22L100 30M111 23L119 31M38 70h8m5 2h3m51-3h7"/>
+  </svg>
+  <h3>Sardine bread</h3>
+  <p>A soft loaf with a savoury sardine filling.</p>
+  <data class="price" value="1200">₦1,200</data>
+</article>
 </div></section>
 <footer id="visit" tabindex="-1" class="grid">
 <section><h2>Opening hours</h2>Tuesday to Sunday, 7am to 3pm<br>Closed Monday</section>

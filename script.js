@@ -61,3 +61,19 @@ new ResizeObserver(syncLayout).observe(header);
 window.addEventListener('scroll', highlightSection, { passive:true });
 window.addEventListener('hashchange', highlightSection);
 syncLayout();
+
+const filters = document.querySelector('#bakes .filters');
+const products = document.querySelectorAll('#bakes article');
+filters.addEventListener('click', event => {
+  const choice = event.target.closest('button');
+  if (!choice) return;
+  const category = choice.dataset.filter;
+  for (const button of filters.querySelectorAll('button')) {
+    button.setAttribute('aria-pressed', String(button === choice));
+  }
+  for (const product of products) {
+    product.hidden = category !== 'all' && product.dataset.category !== category;
+  }
+  highlightSection();
+});
+filters.hidden = false;

@@ -16,13 +16,33 @@ svg { color:var(--rust); fill:var(--paper); stroke:currentColor; stroke-width:2.
 .brand .pastry { width:1.94em; overflow:visible }
 .wordmark svg { width:5.75em; margin-top:.06em }
 .hero { padding:5vw 0; gap:2% }
-.hero svg { width:45% }
+.hero svg {
+ width:45%;
+ background:radial-gradient(ellipse 49% 48% at 50% 50%, #f8e3cb 99%, transparent 100%);
+}
+.hero small { display:inline-flex; align-items:center; gap:12px }
+.hero small::before { content:""; width:36px; border-top:1px solid }
+.hero-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 24px }
+.visit-link { display:inline-flex; align-items:center; min-height:48px; font-weight:bold }
+.visit-link:hover { color:var(--ink) }
+.hero-details { margin:18px 0 0; font-size:clamp(14px,1.3vw,16px) }
+.steam { opacity:.65 }
+@media(prefers-reduced-motion:no-preference){
+ .steam path { animation:rise 2s ease-in-out infinite }
+ .steam path:nth-child(2) { animation-delay:.35s }
+ .steam path:nth-child(3) { animation-delay:.7s }
+ .hero .button { transition:background-color .2s }
+}
+@keyframes rise {
+ 50% { transform:translateY(-9px); opacity:0 }
+ 51% { transform:translateY(4px); opacity:0 }
+}
 small { text-transform:uppercase; letter-spacing:.19em; color:var(--rust); font:bold 13px Arial,sans-serif }
 h1,h2,h3,.tag { font:normal 1em/1.12 Georgia,serif; margin:0 }
 h1 { font-size:clamp(48px,7.6vw,100px); letter-spacing:-.055em; margin:16px 0 8px }
 .tag { font-style:italic; font-size:clamp(22px,2.25vw,30px); margin-bottom:30px }
 span { color:var(--rust); margin:0 6px }
-.button { display:inline-block; padding:12px 26px; background:var(--rust); color:var(--paper); border-radius:30px; text-decoration:none; margin-top:8px }
+.button { display:inline-block; padding:12px 26px; background:var(--rust); color:var(--paper); border-radius:30px; text-decoration:none; font-weight:bold }
 .button:hover,.button:focus-visible { background:var(--ink) }
 #about,#bakes,footer { border-top:var(--rule); padding:52px 0 }
 h2 { font-size:clamp(36px,4vw,52px); letter-spacing:-.035em }
@@ -39,7 +59,9 @@ footer { overflow-wrap:anywhere }
  .brand { font-size:min(25px,7vw) }
  nav { width:100%; justify-content:space-between; gap:4px; font-size:14px; flex-wrap:wrap }
  .hero { text-align:center; padding:40px 0 24px; font-size:15px }
- h1 { font-size:14vw }
+ .hero-actions { justify-content:center }
+ .hero small::after { content:""; width:36px; border-top:1px solid }
+ h1 { font-size:min(14vw,88px) }
  .tag { max-width:310px; margin:0 auto 22px; font-size:26px }
  .hero svg { width:min(100%,440px); margin-top:22px }
  #about,#bakes,footer { padding:34px 0 }
@@ -75,4 +97,61 @@ nav a[aria-current] { color:var(--rust); text-decoration:underline; text-decorat
 }
 @media(max-width:800px) and (prefers-reduced-motion:no-preference){
  .menu + nav { transition:opacity .18s, transform .18s, visibility .18s }
+}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ .open-sign:hover .sign-panel {
+   pointer-events:none;
+   transform-origin:357px 197px;
+   animation:sign-swing .85s ease-in-out;
+ }
+}
+@keyframes sign-swing {
+ 0%,100% { transform:rotate(0deg) }
+ 22% { transform:rotate(12deg) }
+ 50% { transform:rotate(-7deg) }
+ 76% { transform:rotate(3deg) }
+}
+
+.filters:not([hidden]) {
+ display:flex;
+ justify-content:center;
+ gap:8px;
+ flex-wrap:wrap;
+ margin:24px 0;
+}
+.filters button {
+ font:inherit;
+ font-size:15px;
+ color:var(--rust);
+ background:transparent;
+ border:var(--rule);
+ border-radius:24px;
+ min-height:44px;
+ padding:6px clamp(10px,2vw,22px);
+ cursor:pointer;
+}
+.filters button:hover { border-color:var(--rust) }
+.filters button[aria-pressed=true] { background:var(--rust); color:var(--paper) }
+#bakes .grid { display:flex; flex-wrap:wrap; justify-content:center }
+#bakes article:not([hidden]) {
+ display:flex;
+ flex-direction:column;
+ flex:0 0 calc((100% - 44px)/3);
+ box-sizing:border-box;
+ min-width:0;
+ margin-top:0;
+}
+#bakes article svg { max-width:100%; margin:0 auto }
+#bakes article p { margin:0 0 20px }
+.price {
+ color:var(--rust);
+ font-size:20px;
+ margin-top:auto;
+ padding:14px 0 4px;
+ border-top:var(--rule);
+ font-weight:bold;
+}
+@media(max-width:800px){
+ #bakes article:not([hidden]) { flex-basis:100%; max-width:440px }
 }
