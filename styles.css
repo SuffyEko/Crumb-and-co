@@ -31,7 +31,6 @@ svg { color:var(--rust); fill:var(--paper); stroke:currentColor; stroke-width:2.
  .steam path { animation:rise 2s ease-in-out infinite }
  .steam path:nth-child(2) { animation-delay:.35s }
  .steam path:nth-child(3) { animation-delay:.7s }
- .hero .button { transition:background-color .2s }
 }
 @keyframes rise {
  50% { transform:translateY(-9px); opacity:0 }
@@ -313,4 +312,51 @@ footer .directions span { color:inherit }
  .footer-brand svg { width:38px }
  .footer-base { gap:4px }
  footer section a,.footer-base a { padding:10px 0 }
+}
+
+/* Interaction feedback */
+#basket-toggle b {
+ min-width:1.7em;
+ line-height:1.7;
+ border-radius:1em;
+ background:var(--rust);
+ color:var(--paper);
+ text-align:center;
+}
+#bakes article:focus-within, .gallery button:focus-visible {
+ border-color:var(--rust);
+ box-shadow:0 6px 20px #3e272310;
+}
+@media (hover:hover) {
+ #bakes article:hover, .gallery button:hover {
+   border-color:var(--rust);
+   box-shadow:0 8px 24px #3e272315;
+ }
+ #basket-toggle:hover b { background:var(--ink) }
+ #basket .quantity button:hover, #viewer button:hover {
+   background:#a0442e12;
+   border-radius:50%;
+ }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .button, .filters button, #basket-toggle b, #viewer button {
+   transition:background-color .18s, color .18s, border-color .18s, transform .15s;
+ }
+ .button:active, .filters button:active, #viewer button:active { transform:scale(.97) }
+ #bakes article, .gallery button { transition:border-color .2s, box-shadow .2s }
+ #bakes article svg, .gallery img, .gallery svg { transition:transform .3s ease-out }
+ dialog[open] { animation:panel-in .2s ease-out }
+ #preview > *, #faq details[open] p { animation:fade-in .2s ease-out }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+ #bakes article:hover svg { transform:translateY(-4px) rotate(-2deg) }
+ .gallery button:hover :is(img,svg) { transform:scale(1.04) }
+}
+@keyframes panel-in {
+ from { opacity:0; transform:translateY(8px) }
+ to { opacity:1; transform:translateY(0) }
+}
+@keyframes fade-in {
+ from { opacity:0 }
+ to { opacity:1 }
 }

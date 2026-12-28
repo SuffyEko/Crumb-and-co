@@ -117,7 +117,15 @@ const items = Array.from(products, product => {
 
   add.hidden = false;
   add.setAttribute('aria-label', 'Add to basket: ' + name);
-  add.onclick = () => change(item.quantity + 1);
+  add.onclick = () => {
+    change(item.quantity + 1);
+    if (matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+      document.querySelector('#count').animate?.(
+        [{ transform:'scale(1)' }, { transform:'scale(1.22)' }, { transform:'scale(1)' }],
+        { duration:280, easing:'ease-out' }
+      );
+    }
+  };
   for (const [selector, label, delta] of [['.minus', 'Decrease quantity of', -1], ['.plus', 'Increase quantity of', 1], ['.remove', 'Remove', 0]]) {
     const button = row.querySelector(selector);
     button.setAttribute('aria-label', label + ' ' + name);
