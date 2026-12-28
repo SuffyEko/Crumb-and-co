@@ -51,6 +51,7 @@ function highlightSection() {
     active = target < 0 ? sections.length - 1 : target;
   }
   links.forEach((link, index) => {
+    if (link.hasAttribute('aria-current') === (index === active)) return;
     if (index === active) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
@@ -224,7 +225,9 @@ function updateOpeningStatus() {
   }
   const sign = document.querySelector('#door-status');
   const closed = state === 'closed';
-  sign.textContent = closed ? 'CLOSED' : 'OPEN';
+  const label = closed ? 'CLOSED' : 'OPEN';
+  if (sign.textContent === label) return;
+  sign.textContent = label;
   sign.setAttribute('font-size', closed ? '10' : '13');
 }
 
@@ -241,7 +244,10 @@ function showPhoto(index) {
   currentPhoto = (index + gallery.length) % gallery.length;
   const button = gallery[currentPhoto];
   const image = button.firstElementChild.cloneNode(true);
-  if (image.tagName === 'IMG') image.loading = 'eager';
+  if (image.tagName === 'IMG') {
+    image.sizes = '(max-width:866px) 90vw, 780px';
+    image.loading = 'eager';
+  }
   preview.replaceChildren(image);
   viewer.querySelector('strong').textContent = button.textContent.trim();
 }
