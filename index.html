@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ó ń gbóná Crumb &amp; Co. • Neighborhood Bakery</title>
-<link rel="stylesheet" href="styles.css?v=visit1">
-<script defer src="script.js?v=visit1"></script>
+<link rel="stylesheet" href="styles.css?v=faq1">
+<script defer src="script.js?v=gallery3"></script>
 </head>
 <body>
 <a class="skip" href="#home">Skip to main content</a>
@@ -82,7 +82,21 @@
 <use href="#loaf" transform="translate(226 283) scale(.53)"/>
 </svg>
 </section>
-<section id="about" tabindex="-1"><h2>About us</h2><p>We’re a neighborhood bakery at 1 Onikoyi Street via Adetola Street, Aguda, Surulere, Lagos. Our mornings start with bread in the oven and cardamom on the counter. Come by for a loaf to share or a little something for the walk home.</p></section>
+<section id="about" tabindex="-1" aria-labelledby="about-title">
+  <div class="story">
+    <h2 id="about-title">About us</h2>
+    <div>
+      <p><em lang="yo">Ó ń gbóná</em> means “it’s hot” in Yoruba. Around here, it’s what you might hear just as a tray of bread comes out of the oven.</p>
+      <p>Our mornings in Aguda start with bread in the oven and cardamom on the counter. Stop by for a loaf to share or a warm bun for the walk home.</p>
+      <a href="#visit">Find us at 1 Onikoyi Street via Adetola Street, Aguda, Surulere, Lagos</a>
+    </div>
+  </div>
+  <div class="gallery grid" role="group" aria-label="Bakery gallery">
+    <button type="button" data-fallback="cardamom"><img loading="lazy" src="https://images.unsplash.com/photo-1791498291159-06b2a4274c9e?auto=format&amp;fit=max&amp;w=1100&amp;q=78" alt="Sugar-dusted cardamom bun on a ceramic plate">Cardamom bun</button>
+    <button type="button" data-fallback="sourdough"><img loading="lazy" src="https://images.unsplash.com/photo-1755211516523-e17d13978a1b?auto=format&amp;fit=max&amp;w=1100&amp;q=78" alt="Hands kneading flour-dusted dough">Making bread</button>
+    <button type="button" data-fallback="sardine"><img loading="lazy" src="https://images.unsplash.com/photo-1760822601183-4a75e9389f59?auto=format&amp;fit=max&amp;w=1100&amp;q=78" alt="Fresh loaves on a bakery display">Fresh loaves</button>
+  </div>
+</section>
 <section id="bakes" tabindex="-1">
 <h2>This week’s bakes</h2>
 <div class="filters" role="group" aria-label="Filter bakes by category" hidden>
@@ -118,6 +132,36 @@
 </div>
 <button id="view-basket" class="button" type="button" hidden aria-haspopup="dialog" aria-controls="basket">View basket</button>
 </section>
+<section id="reviews" aria-labelledby="reviews-title">
+  <h2 id="reviews-title">How was your bake?</h2>
+  <p>Tell us what you tried and what you’d love to see in the oven next.</p>
+  <a class="button" href="https://wa.me/2348184179505?text=Hello%20Crumb%20%26%20Co.%21%20I%20tried%20" target="_blank" rel="noopener noreferrer">Share feedback on WhatsApp</a>
+</section>
+<section id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Frequently asked questions</h2>
+  <div>
+    <details>
+      <summary>How do I place an order?</summary>
+      <p>Choose from <a href="#bakes">this week’s bakes</a>, add your favourites to the basket and select “View basket”. Check your quantities, then choose “Order via WhatsApp” and send the message.</p>
+    </details>
+    <details>
+      <summary>When is my order confirmed?</summary>
+      <p>Wait for our reply on WhatsApp. We’ll confirm what’s available and explain how to pay. Opening WhatsApp alone doesn’t send your order.</p>
+    </details>
+    <details>
+      <summary>Can I arrange pickup or delivery?</summary>
+      <p>Include your preferred pickup time or delivery area in your WhatsApp message. Please check with us before paying so we can confirm what’s possible and any delivery fee.</p>
+    </details>
+    <details>
+      <summary>How can I check ingredients or allergens?</summary>
+      <p><a href="https://wa.me/2348184179505">Ask us on WhatsApp</a> before ordering. Tell us which bake you’re interested in and which ingredients you need to avoid.</p>
+    </details>
+    <details>
+      <summary>Where and when can I visit?</summary>
+      <p>We’re in Aguda, Surulere, Lagos. We open Tuesday through Sunday from 7am to 3pm and close on Mondays. <a href="#visit">See the address and directions</a>.</p>
+    </details>
+  </div>
+</section>
 <footer id="visit" tabindex="-1" class="grid">
 <section><h2>Opening hours</h2>Tuesday to Sunday, 7am to 3pm<br>Closed Monday<div class="shop-status" hidden></div></section>
 <section><h2>Location</h2>1 Onikoyi Street via Adetola Street, Aguda, Surulere, Lagos<br>
@@ -126,6 +170,15 @@
 <section><h2>Contact</h2><a href="mailto:ademolabel122@gmail.com">ademolabel122@gmail.com</a></section>
 </footer>
 </main>
+<dialog id="viewer" aria-label="Bakery gallery">
+  <form method="dialog"><button aria-label="Close gallery" autofocus>×</button></form>
+  <div id="preview"></div>
+  <div class="viewer-controls">
+    <button type="button" aria-label="Previous image">←</button>
+    <strong aria-live="polite"></strong>
+    <button type="button" aria-label="Next image">→</button>
+  </div>
+</dialog>
 <dialog id="basket" aria-labelledby="basket-title">
   <form method="dialog">
     <div class="basket-line">

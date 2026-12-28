@@ -223,3 +223,39 @@ function updateOpeningStatus() {
 updateOpeningStatus();
 setInterval(updateOpeningStatus, 15000);
 document.addEventListener('visibilitychange', updateOpeningStatus);
+
+const gallery = Array.from(document.querySelectorAll('.gallery button'));
+const viewer = document.querySelector('#viewer');
+const preview = document.querySelector('#preview');
+let currentPhoto = 0;
+
+function showPhoto(index) {
+  currentPhoto = (index + gallery.length) % gallery.length;
+  const button = gallery[currentPhoto];
+  const image = button.firstElementChild.cloneNode(true);
+  if (image.tagName === 'IMG') image.loading = 'eager';
+  preview.replaceChildren(image);
+  viewer.querySelector('strong').textContent = button.textContent.trim();
+}
+
+gallery.forEach((button, index) => {
+  const photo = button.querySelector('img');
+  function useIllustration() {
+    const drawing = document.querySelector(`[data-product="${button.dataset.fallback}"] svg`);
+    photo.replaceWith(drawing.cloneNode(true));
+    if (viewer.open && currentPhoto === index) showPhoto(index);
+  }
+  photo.addEventListener('error', useIllustration, { once:true });
+  if (photo.complete && !photo.naturalWidth) useIllustration();
+  button.onclick = () => {
+    showPhoto(index);
+    viewer.showModal();
+  };
+});
+const [previousPhoto, nextPhoto] = viewer.querySelectorAll('.viewer-controls button');
+previousPhoto.onclick = () => showPhoto(currentPhoto - 1);
+nextPhoto.onclick = () => showPhoto(currentPhoto + 1);
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') previousPhoto.click();
+  if (event.key === 'ArrowRight') nextPhoto.click();
+});
