@@ -259,3 +259,5 @@ viewer.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') previousPhoto.click();
   if (event.key === 'ArrowRight') nextPhoto.click();
 });
+
+document.getElementById('year').textContent = new Date().getFullYear();

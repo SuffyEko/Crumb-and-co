@@ -44,7 +44,7 @@ h1 { font-size:clamp(48px,7.6vw,100px); letter-spacing:-.055em; margin:16px 0 8p
 span { color:var(--rust); margin:0 6px }
 .button { display:inline-block; padding:12px 26px; background:var(--rust); color:var(--paper); border-radius:30px; text-decoration:none; font-weight:bold }
 .button:hover,.button:focus-visible { background:var(--ink) }
-#about,#bakes,footer { border-top:var(--rule); padding:52px 0 }
+#about,#bakes { border-top:var(--rule); padding:52px 0 }
 h2 { font-size:clamp(36px,4vw,52px); letter-spacing:-.035em }
 .story > div { width:65% }
 .story p { margin:0 0 12px; font:21px/1.55 Georgia,serif }
@@ -53,7 +53,7 @@ h2 { font-size:clamp(36px,4vw,52px); letter-spacing:-.035em }
 article { margin-top:32px; background:#a0442e0a; border:var(--rule); border-radius:16px; padding:24px }
 article svg { width:150px; display:block; margin:auto }
 h3,footer h2 { font-size:28px; margin:12px 0 }
-footer { overflow-wrap:anywhere }
+
 @media(max-width:800px){
  .hero,.story { flex-direction:column }
  header { padding:8px 0; flex-wrap:wrap }
@@ -65,7 +65,7 @@ footer { overflow-wrap:anywhere }
  h1 { font-size:min(14vw,88px) }
  .tag { max-width:310px; margin:0 auto 22px; font-size:26px }
  .hero svg { width:min(100%,440px); margin-top:22px }
- #about,#bakes,footer { padding:34px 0 }
+ #about,#bakes { padding:34px 0 }
  .story { align-items:start; gap:16px }
  .story > div { width:100% }
  .story p { font-size:19px }
@@ -270,3 +270,47 @@ body:has(#viewer[open]) { overflow:hidden }
  background:#a0442e0a; padding:clamp(32px,5vw,56px) 16px;
 }
 #reviews p { margin:16px auto 24px; max-width:48ch }
+
+footer {
+ --accent:#ffc39e;
+ color:var(--paper);
+ background:var(--ink);
+ box-shadow:0 0 0 100vmax var(--ink);
+ clip-path:inset(0 -100vmax);
+ padding:36px 0 12px;
+ overflow-wrap:anywhere;
+ font-size:16px;
+}
+.footer-head,.footer-base,.footer-brand {
+ display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+}
+footer a { color:inherit; text-decoration:none }
+footer a:hover,footer a:focus-visible { color:var(--accent); text-decoration:underline }
+footer a:focus-visible { outline-color:var(--paper) }
+.footer-brand { font:clamp(24px,3vw,36px) Georgia,serif; gap:12px }
+.footer-brand svg { color:var(--accent); fill:none }
+.footer-brand span { margin:0; color:var(--accent) }
+footer .shop-status:not([hidden]) { margin:0 }
+footer .shop-status[data-state]::before { background:#ffac96 }
+footer .shop-status[data-state="open"]::before { background:#a6da9f }
+footer .shop-status[data-state="soon"]::before { background:#ffd37d }
+.footer-columns {
+ display:grid; grid-template-columns:1.25fr 1fr 1.2fr .8fr; gap:24px;
+ border-block:1px solid #fff8ee44; margin:28px 0 12px; padding:28px 0;
+}
+footer h2 { margin:0 0 14px; color:var(--accent); font-size:25px }
+footer address { font-style:normal }
+footer section a, .footer-base a { display:block; width:fit-content; max-width:100%; padding:6px 0 }
+footer .directions { display:inline-flex; color:var(--accent); padding:0 }
+footer .directions span { color:inherit }
+.footer-base { font-size:14px }
+@media(max-width:1000px){
+ .footer-columns { grid-template-columns:1fr 1fr }
+}
+@media(max-width:600px){
+ .footer-columns { grid-template-columns:1fr }
+ .footer-brand { font-size:22px; gap:8px }
+ .footer-brand svg { width:38px }
+ .footer-base { gap:4px }
+ footer section a,.footer-base a { padding:10px 0 }
+}
