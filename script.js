@@ -77,3 +77,87 @@ filters.addEventListener('click', event => {
   highlightSection();
 });
 filters.hidden = false;
+
+const basket = document.querySelector('#basket');
+const toggle = document.querySelector('#basket-toggle');
+const viewBasket = document.querySelector('#view-basket');
+const storageKey = 'crumb-and-co.basket';
+const naira = amount => '₦' + amount.toLocaleString('en-NG');
+let saved;
+try {
+  saved = JSON.parse(localStorage.getItem(storageKey));
+} catch {
+  // Shopping still works when storage is unavailable.
+}
+
+const items = Array.from(products, product => {
+  const id = product.dataset.product;
+  const name = product.querySelector('h3').textContent;
+  const price = Number(product.querySelector('.price').value);
+  const quantity = saved?.[id];
+  const row = document.querySelector('#item').content.firstElementChild.cloneNode(true);
+  const add = product.querySelector('.add');
+  const maxQuantity = Math.floor(Number.MAX_SAFE_INTEGER / price / products.length);
+  const valid = Number.isSafeInteger(quantity) && quantity > 0 && quantity <= maxQuantity;
+  const item = { id, price, row, add, quantity: valid ? quantity : 0 };
+  row.querySelector('strong').textContent = name;
+  document.querySelector('#items').append(row);
+
+  function change(next) {
+    if (next > maxQuantity) return;
+    item.quantity = Math.max(0, next);
+    renderBasket();
+    if (!item.quantity) basket.querySelector('.close').focus();
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(Object.fromEntries(items.map(i => [i.id, i.quantity]))));
+    } catch {
+      // Keep the in-memory basket for this visit.
+    }
+  }
+
+  add.hidden = false;
+  add.setAttribute('aria-label', 'Add to basket: ' + name);
+  add.onclick = () => change(item.quantity + 1);
+  for (const [selector, label, delta] of [['.minus', 'Decrease quantity of', -1], ['.plus', 'Increase quantity of', 1], ['.remove', 'Remove', 0]]) {
+    const button = row.querySelector(selector);
+    button.setAttribute('aria-label', label + ' ' + name);
+    button.onclick = () => change(delta ? item.quantity + delta : 0);
+  }
+  return item;
+});
+
+function renderBasket() {
+  let count = 0;
+  let total = 0;
+  for (const { quantity, price, row, add } of items) {
+    count += quantity;
+    total += quantity * price;
+    row.hidden = !quantity;
+    row.querySelector('output').value = quantity;
+    row.querySelector('b').textContent = naira(quantity * price);
+    add.textContent = quantity ? 'Add to basket (' + quantity + ')' : 'Add to basket';
+  }
+  document.querySelector('#empty').hidden = count > 0;
+  document.querySelector('#total').textContent = naira(total);
+  document.querySelector('#count').textContent = count;
+  toggle.setAttribute('aria-label', 'View basket, ' + count + (count === 1 ? ' item' : ' items'));
+  viewBasket.textContent = count ? `View basket (${count}) · ${naira(total)}` : 'View basket';
+}
+
+
+function openBasket() {
+  basket.returnValue = '';
+  basket.showModal();
+}
+for (const button of [toggle, viewBasket]) {
+  button.hidden = false;
+  button.onclick = openBasket;
+}
+basket.addEventListener('close', () => {
+  if (basket.returnValue === 'shop') {
+    const bakes = document.querySelector('#bakes');
+    bakes.focus({ preventScroll: true });
+    bakes.scrollIntoView();
+  }
+});
+renderBasket();

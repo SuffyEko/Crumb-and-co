@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ó ń gbóná Crumb &amp; Co. • Neighborhood Bakery</title>
-<link rel="stylesheet" href="styles.css?v=bakes1">
-<script defer src="script.js?v=bakes1"></script>
+<link rel="stylesheet" href="styles.css?v=basket2">
+<script defer src="script.js?v=basket2"></script>
 </head>
 <body>
 <a class="skip" href="#home">Skip to main content</a>
@@ -26,6 +26,12 @@
 </a>
 <button class="menu" type="button" hidden aria-controls="navigation" aria-expanded="false" aria-label="Menu"><i></i></button>
 <nav id="navigation" aria-label="Main"><a href="#about">About</a><a href="#bakes">This week’s bakes</a><a href="#visit">Visit us</a></nav>
+<button id="basket-toggle" hidden aria-haspopup="dialog" aria-controls="basket">
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M2 9h20l-3 12H5ZM6 9l4-6m8 6-4-6M10 13v4m4-4v4" fill="none" stroke-width="1.7"/>
+  </svg>
+  <b id="count">0</b>
+</button>
 </header>
 <main id="home" tabindex="-1">
 <section class="hero">
@@ -34,7 +40,7 @@
 <h1><span lang="yo">Ó ń gbóná</span> Crumb &amp; Co.</h1>
 <p class="tag">Baked this morning, two doors down</p>
 <div class="hero-actions">
-  <a class="button" href="#bakes">Explore this week’s bakes</a>
+  <a class="button" href="#bakes">Shop this week’s bakes</a>
   <a class="visit-link" href="#visit">Visit us <span aria-hidden="true">↓</span></a>
 </div>
 <p class="hero-details">Tue–Sun, 7am–3pm <span aria-hidden="true">•</span> 3 Abolade Street</p>
@@ -84,19 +90,21 @@
   <button type="button" data-filter="pastry" aria-pressed="false">Pastries</button>
 </div>
 <div class="grid" aria-live="polite" aria-atomic="true">
-<article data-category="pastry">
+<article data-product="cardamom" data-category="pastry">
   <svg viewBox="0 0 150 100" role="img" aria-label="Cardamom bun twisted into a braided knot"><path d="M22 60Q10 28 52 27Q65 5 91 23Q118 19 121 42Q146 66 114 76Q97 93 69 82Q31 92 22 60ZM22 60Q26 30 84 42Q110 56 114 76M52 27Q99 23 121 65M29 71Q41 41 72 52Q99 60 103 82M47 80Q43 64 66 51M69 82Q62 69 81 56M90 83Q78 74 92 65M91 23L81 32M109 28l-11 11"/></svg>
   <h3>Cardamom bun</h3>
   <p>A soft twist with a warm, fragrant center.</p>
   <data class="price" value="700">₦700</data>
+  <button class="button add" hidden>Add to basket</button>
 </article>
-<article data-category="bread">
+<article data-product="sourdough" data-category="bread">
   <svg viewBox="0 0 150 100" role="img" aria-label="Round sourdough loaf with three diagonal scores"><use href="#loaf" transform="translate(20 73) scale(2.2 2)"/><path d="M19 64q50 7 110-1M34 54l4 2m9-10 2 2m16 4 4 2m34-13 4 4"/></svg>
   <h3>Sourdough loaf</h3>
   <p>A crisp crust and a gently tangy crumb.</p>
   <data class="price" value="1200">₦1,200</data>
+  <button class="button add" hidden>Add to basket</button>
 </article>
-<article data-category="bread">
+<article data-product="sardine" data-category="bread">
   <svg viewBox="0 0 150 100" role="img" aria-label="Oblong sardine bread with a braided top">
     <path d="M15 53C12 32 32 22 51 22L107 22Q139 24 135 54L129 70Q126 79 109 79H38Q19 79 15 53Z"/>
     <path fill="none" d="M15 52Q23 63 41 63H112Q130 62 135 52M27 60Q30 39 58 23M48 63Q50 42 80 22M70 63Q73 41 102 22M92 63Q96 42 121 25M114 62Q117 47 133 37M31 31L40 40M48 23L57 30M69 22L78 30M91 22L100 30M111 23L119 31M38 70h8m5 2h3m51-3h7"/>
@@ -104,13 +112,41 @@
   <h3>Sardine bread</h3>
   <p>A soft loaf with a savoury sardine filling.</p>
   <data class="price" value="1200">₦1,200</data>
+  <button class="button add" hidden>Add to basket</button>
 </article>
-</div></section>
+</div>
+<button id="view-basket" class="button" type="button" hidden aria-haspopup="dialog" aria-controls="basket">View basket</button>
+</section>
 <footer id="visit" tabindex="-1" class="grid">
 <section><h2>Opening hours</h2>Tuesday to Sunday, 7am to 3pm<br>Closed Monday</section>
 <section><h2>Location</h2>3 Abolade Street</section>
 <section><h2>Contact</h2><a href="mailto:ademolabel122@gmail.com">ademolabel122@gmail.com</a></section>
 </footer>
 </main>
+<dialog id="basket" aria-labelledby="basket-title">
+  <form method="dialog">
+    <div class="basket-line">
+      <h2 id="basket-title">Your basket</h2>
+      <button class="close" aria-label="Close basket" autofocus>×</button>
+    </div>
+    <p id="empty">Your basket is empty.</p>
+    <div id="items"></div>
+    <p class="basket-line total" aria-live="polite">Total <strong id="total"></strong></p>
+    <button class="button" value="shop">Continue shopping</button>
+  </form>
+</dialog>
+<template id="item">
+  <div class="item">
+    <div class="basket-line"><strong></strong><b></b></div>
+    <div class="basket-line">
+      <div class="quantity">
+        <button type="button" class="minus">−</button>
+        <output></output>
+        <button type="button" class="plus">+</button>
+      </div>
+      <button type="button" class="remove">Remove</button>
+    </div>
+  </div>
+</template>
 </body>
 </html>
